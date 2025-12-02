@@ -1,0 +1,80 @@
+name: Release e Deploy
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    name: Criar Release no GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar lint
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Executar formatação
+        run: npm run format
+        continue-on-error: true
+
+      - name: Build do projeto
+        run: npm run build
+
+      - name: Criar arquivo ZIP do build
+        run: |
+          cd dist
+          zip -r ../site-fotografico-${{ github.ref_name }}.zip .
+          cd ..
+
+      - name: Extrair changelog da versão
+        id: changelog
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "## 📸 Release $VERSION" > release_notes.md
+          echo "" >> release_notes.md
+          echo "### ✨ Alterações" >> release_notes.md
+          echo "" >> release_notes.md
+          git log $(git describe --tags --abbrev=0 HEAD^)..HEAD --pretty=format:"- %s (%h)" >> release_notes.md || echo "- Release inicial do projeto" >> release_notes.md
+
+      - name: Criar GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          body_path: release_notes.md
+          files: |
+            site-fotografico-${{ github.ref_name }}.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-info:
+    name: Informações de Deploy
+    runs-on: ubuntu-latest
+    needs: create-release
+
+    steps:
+      - name: Deploy automático na Vercel
+        run: |
+          echo "✅ Release criada com sucesso!"
+          echo "🚀 Se o projeto estiver conectado à Vercel, o deploy será automático"
+          echo "📦 Versão: ${{ github.ref_name }}"
