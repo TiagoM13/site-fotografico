@@ -1,7 +1,7 @@
 {
 	"name": "site-fotografico",
 	"private": true,
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"type": "module",
 	"description": "Galeria fotográfica de São Luís do Maranhão - Projeto acadêmico",
 	"repository": {
