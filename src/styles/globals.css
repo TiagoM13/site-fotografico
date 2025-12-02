@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Scroll suave */
+html {
+	scroll-behavior: smooth;
+}
+
+/* Otimização de performance para imagens */
+img {
+	content-visibility: auto;
+}

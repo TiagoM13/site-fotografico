@@ -1,0 +1,88 @@
+import type { Photo } from "../types/photo";
+
+export const photos: Photo[] = [
+  {
+    id: "1",
+    src: "https://roteirodeviagens.com.br/wp-content/uploads/2024/11/casarao-centro-historico.jpg",
+    alt: "Centro Histórico de São Luís com azulejos portugueses",
+    year: 2024,
+    title: "Centro Histórico - São Luís",
+  },
+  {
+    id: "2",
+    src: "https://i.pinimg.com/564x/69/9b/96/699b96081b577633e677629b92d0607b.jpg",
+    alt: "Casarões coloniais no centro histórico",
+    year: 2024,
+    title: "Casarões Coloniais",
+  },
+  {
+    id: "3",
+    src: "https://s2-g1.glbimg.com/EaZxvM0y3IKqO4AG7qbIhN4imU4=/0x0:1600x1066/1000x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2021/6/9/nKjNrjQseIFfS927t1ew/dom-pedro.jpeg",
+    alt: "Praça Dom Pedro II em São Luís",
+    year: 2024,
+    title: "Praça Dom Pedro II",
+  },
+  {
+    id: "4",
+    src: "https://oimparcial.com.br/app/uploads/2017/07/67714557370835.jpg",
+    alt: "Palácio dos Leões - Sede do Governo",
+    year: 2023,
+    title: "Palácio dos Leões",
+  },
+  {
+    id: "5",
+    src: "https://media-cdn.tripadvisor.com/media/photo-s/07/8f/cd/7a/museu-de-artes-visuais.jpg",
+    alt: "Ruas históricas com azulejos portugueses",
+    year: 2024,
+    title: "Ruas de Azulejos",
+  },
+  {
+    id: "6",
+    src: "https://turismo.b-cdn.net/wp-content/uploads/2017/02/Igreja-da-S%C3%A9-em-S%C3%A3o-Lu%C3%ADs-do-Maranh%C3%A3o.jpg",
+    alt: "Igreja da Sé - Catedral de São Luís",
+    year: 2023,
+    title: "Catedral de São Luís",
+  },
+  {
+    id: "7",
+    src: "https://www.essemundoenosso.com.br/wp-content/uploads/2013/10/praia-do-calhau-4.jpg",
+    alt: "Praia do Calhau - São Luís",
+    year: 2024,
+    title: "Praia do Calhau",
+  },
+  {
+    id: "8",
+    src: "https://vault.pulsarimagens.com.br/file/thumb/05RC618.jpg",
+    alt: "Lagoa da Jansen ao pôr do sol",
+    year: 2024,
+    title: "Lagoa da Jansen",
+  },
+  {
+    id: "16",
+    src: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/a6/5a/0e/shopping-da-ilha.jpg?w=1200&h=-1&s=1",
+    alt: "Estádio Centenário - São Luís",
+    year: 2024,
+    title: "Estádio Centenário",
+  },
+  {
+    id: "9",
+    src: "https://oimparcial.com.br/app/uploads/2025/03/1524596_1428659247375982_1272466939_n.jpg",
+    alt: "Mercado Central de São Luís",
+    year: 2023,
+    title: "Mercado Central",
+  },
+  {
+    id: "10",
+    src: "https://sindepark.com.br/public/uploads/noticias/estacionacuritiba-647.jpg",
+    alt: "Estacionamento do Mercado - São Luís",
+    year: 2023,
+    title: "Estacionamento do Mercado",
+  },
+  {
+    id: "11",
+    src: "https://photo620x400.mnstatic.com/c1816a3c7982926070efd71342eb5d82/estadio-centenario.jpg",
+    alt: "Estádio Centenário - São Luís",
+    year: 2023,
+    title: "Estádio Centenário",
+  },
+];
