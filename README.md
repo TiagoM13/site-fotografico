@@ -1,9 +1,11 @@
 # 📸 Galeria Fotográfica - São Luís do Maranhão
 
+![Version](https://img.shields.io/badge/version-0.0.1-blue.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![React](https://img.shields.io/badge/React-18.3.1-blue.svg)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6.2-blue.svg)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4.10-646CFF.svg)](https://vitejs.dev/)
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF.svg)](https://github.com/TiagoM13/site-fotografico/actions)
 
 > Projeto de estudo desenvolvido como parte de trabalho acadêmico, apresentando um portfólio fotográfico digital de São Luís do Maranhão.
 
@@ -161,6 +163,57 @@ vercel login
 # Deploy em produção
 vercel --prod
 ```
+
+## ⚙️ CI/CD e Workflows
+
+O projeto utiliza GitHub Actions para automação de CI/CD com 3 workflows principais:
+
+### 🔄 CI - Verificações e Build (`ci.yml`)
+
+Executa automaticamente em push/PR nas branches `main`, `master` e `develop`:
+
+- ✅ Verificação de formatação (Biome)
+- ✅ Execução de lint (Biome)
+- ✅ Verificação de tipos TypeScript
+- ✅ Build de produção
+- ✅ Upload de artifacts do build
+
+### 🚀 Release e Deploy (`release.yml`)
+
+Acionado quando uma tag é criada (ex: `v0.0.1`):
+
+- 📦 Cria release no GitHub com changelog automático
+- 🗜️ Gera arquivo ZIP do build
+- 📝 Documenta alterações da versão
+- 🔖 Publica release com assets
+
+### 🔢 Atualizar Versão (`version-bump.yml`)
+
+Workflow manual para atualizar versão do projeto:
+
+**Como usar:**
+1. Acesse a aba "Actions" no GitHub
+2. Selecione "Atualizar Versão"
+3. Clique em "Run workflow"
+4. Escolha o tipo de atualização:
+   - **patch** (0.0.1 → 0.0.2) - Correções de bugs
+   - **minor** (0.0.1 → 0.1.0) - Novas features
+   - **major** (0.0.1 → 1.0.0) - Breaking changes
+
+O workflow irá:
+- ✅ Atualizar `package.json` e `package-lock.json`
+- ✅ Criar commit automático
+- ✅ Criar tag da versão
+- ✅ Acionar workflow de release automaticamente
+
+### 🏷️ Versionamento
+
+Este projeto segue [Semantic Versioning](https://semver.org/):
+- **MAJOR**: Mudanças incompatíveis na API
+- **MINOR**: Novas funcionalidades compatíveis
+- **PATCH**: Correções de bugs compatíveis
+
+**Versão atual:** `0.0.1`
 
 ## 🔧 Variáveis de Ambiente
 
